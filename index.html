@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Eksperimen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+ font-family: system-ui, -apple-system, sans-serif;
+ background: #0f1117;
+ color: #e6e6e6;
+ min-height: 100vh;
+  }
+  header {
+ padding: 20px 24px;
+ border-bottom: 1px solid #23262f;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+  }
+  header h1 { font-size: 18px; font-weight: 600; }
+  header button {
+ background: #23262f;
+ color: #e6e6e6;
+ border: none;
+ padding: 8px 14px;
+ border-radius: 8px;
+ cursor: pointer;
+ font-size: 13px;
+  }
+  header button:hover { background: #2e323d; }
+
+  /* Dashboard grid */
+  #dashboard {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+ gap: 16px;
+ padding: 24px;
+ max-width: 1000px;
+ margin: 0 auto;
+  }
+  .card {
+ background: #171a22;
+ border: 1px solid #23262f;
+ border-radius: 14px;
+ padding: 28px 20px;
+ cursor: pointer;
+ transition: transform .15s, border-color .15s;
+ text-align: center;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #3d7eff; }
+  .card .icon { font-size: 34px; margin-bottom: 10px; }
+  .card .label { font-size: 15px; font-weight: 600; }
+  .card .sub { font-size: 12px; color: #8a8f9c; margin-top: 4px; }
+
+  /* Panel */
+  .panel {
+ display: none;
+ max-width: 1000px;
+ margin: 0 auto;
+ padding: 24px;
+  }
+  .panel.active { display: block; }
+  .panel h2 { font-size: 20px; margin-bottom: 16px; }
+  .panel .back {
+ background: none;
+ border: 1px solid #23262f;
+ color: #8a8f9c;
+ padding: 6px 12px;
+ border-radius: 8px;
+ cursor: pointer;
+ font-size: 13px;
+ margin-bottom: 16px;
+  }
+  .panel .back:hover { color: #e6e6e6; border-color: #3d7eff; }
+
+  .placeholder {
+ background: #171a22;
+ border: 1px dashed #2e323d;
+ border-radius: 12px;
+ padding: 40px;
+ text-align: center;
+ color: #8a8f9c;
+ font-size: 14px;
+  }
+
+  /* Game */
+  #gameArea {
+ position: relative;
+ background: #171a22;
+ border: 1px solid #23262f;
+ border-radius: 12px;
+ height: 420px;
+ overflow: hidden;
+ cursor: crosshair;
+  }
+  #target {
+ position: absolute;
+ width: 56px;
+ height: 56px;
+ border-radius: 50%;
+ background: radial-gradient(circle at 30% 30%, #6ea8ff, #3d7eff);
+ display: none;
+ cursor: pointer;
+ box-shadow: 0 0 20px rgba(61,126,255,.6);
+  }
+  #gameHud {
+ display: flex;
+ gap: 24px;
+ margin-bottom: 12px;
+ font-size: 14px;
+ color: #8a8f9c;
+  }
+  #gameHud b { color: #e6e6e6; }
+  #startBtn {
+ background: #3d7eff;
+ color: #fff;
+ border: none;
+ padding: 10px 20px;
+ border-radius: 8px;
+ cursor: pointer;
+ font-size: 14px;
+ font-weight: 600;
+  }
+  #startBtn:hover { background: #2f6ae0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎛️ Dashboard Eksperimen</h1>
+  <button id="homeBtn" style="display:none">🏠 Home</button>
+</header>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="card" data-panel="music">
+ <div class="icon">🎵</div>
+ <div class="label">Musik</div>
+ <div class="sub">Player audio</div>
+  </div>
+  <div class="card" data-panel="video">
+ <div class="icon">🎬</div>
+ <div class="label">Video</div>
+ <div class="sub">Pemutar video</div>
+  </div>
+  <div class="card" data-panel="image">
+ <div class="icon">🖼️</div>
+ <div class="label">Gambar</div>
+ <div class="sub">Galeri</div>
+  </div>
+  <div class="card" data-panel="story">
+ <div class="icon">📖</div>
+ <div class="label">Cerita</div>
+ <div class="sub">Baca teks</div>
+  </div>
+  <div class="card" data-panel="game">
+ <div class="icon">🎮</div>
+ <div class="label">Game</div>
+ <div class="sub">Main di sini</div>
+  </div>
+</div>
+
+<!-- PANEL MUSIK -->
+<div class="panel" id="panel-music">
+  <button class="back" data-back>← Kembali</button>
+  <h2>🎵 Musik</h2>
+  <div class="placeholder">
+ Taruh file audio di <code>assets/music/</code>, lalu ganti placeholder ini dengan:<br><br>
+ <code>&lt;audio controls src="assets/music/lagu.mp3"&gt;&lt;/audio&gt;</code>
+  </div>
+</div>
+
+<!-- PANEL VIDEO -->
+<div class="panel" id="panel-video">
+  <button class="back" data-back>← Kembali</button>
+  <h2>🎬 Video</h2>
+  <div class="placeholder">
+ Taruh file video di <code>assets/video/</code>, lalu ganti dengan:<br><br>
+ <code>&lt;video controls width="100%" src="assets/video/klip.mp4"&gt;&lt;/video&gt;</code>
+  </div>
+</div>
+
+<!-- PANEL GAMBAR -->
+<div class="panel" id="panel-image">
+  <button class="back" data-back>← Kembali</button>
+  <h2>🖼️ Gambar</h2>
+  <div class="placeholder">
+ Taruh gambar di <code>assets/images/</code>, lalu ganti dengan:<br><br>
+ <code>&lt;img src="assets/images/foto.jpg" style="max-width:100%"&gt;</code>
+  </div>
+</div>
+
+<!-- PANEL CERITA -->
+<div class="panel" id="panel-story">
+  <button class="back" data-back>← Kembali</button>
+  <h2>📖 Cerita</h2>
+  <div class="placeholder">
+ Tulis cerita di sini. Bisa juga dimuat dari file <code>assets/story.txt</code> lewat fetch.
+  </div>
+</div>
+
+<!-- PANEL GAME -->
+<div class="panel" id="panel-game">
+  <button class="back" data-back>← Kembali</button>
+  <h2>🎮 Game: Tangkap Target</h2>
+  <div id="gameHud">
+ <span>Skor: <b id="score">0</b></span>
+ <span>Waktu: <b id="time">30</b>s</span>
+  </div>
+  <button id="startBtn">Mulai</button>
+  <div id="gameArea">
+ <div id="target"></div>
+  </div>
+</div>
+
+<script>
+  // ===== Navigasi panel =====
+  const dashboard = document.getElementById('dashboard');
+  const homeBtn = document.getElementById('homeBtn');
+  const panels = document.querySelectorAll('.panel');
+
+  function showPanel(name) {
+ dashboard.style.display = 'none';
+ panels.forEach(p => p.classList.remove('active'));
+ const target = document.getElementById('panel-' + name);
+ if (target) target.classList.add('active');
+ homeBtn.style.display = 'inline-block';
+  }
+
+  function showHome() {
+ panels.forEach(p => p.classList.remove('active'));
+ dashboard.style.display = 'grid';
+ homeBtn.style.display = 'none';
+ stopGame();
+  }
+
+  document.querySelectorAll('.card').forEach(card => {
+ card.addEventListener('click', () => showPanel(card.dataset.panel));
+  });
+  document.querySelectorAll('\[data-back\]').forEach(btn => {
+ btn.addEventListener('click', showHome);
+  });
+  homeBtn.addEventListener('click', showHome);
+
+  // ===== Game: Tangkap Target =====
+  const gameArea = document.getElementById('gameArea');
+  const target = document.getElementById('target');
+  const scoreEl = document.getElementById('score');
+  const timeEl = document.getElementById('time');
+  const startBtn = document.getElementById('startBtn');
+
+  let score = 0;
+  let timeLeft = 30;
+  let timer = null;
+  let running = false;
+
+  function moveTarget() {
+ const area = gameArea.getBoundingClientRect();
+ const size = 56;
+ const maxX = area.width - size;
+ const maxY = area.height - size;
+ const x = Math.random() * maxX;
+ const y = Math.random() * maxY;
+ target.style.left = x + 'px';
+ target.style.top = y + 'px';
+ target.style.display = 'block';
+  }
+
+  function startGame() {
+ score = 0;
+ timeLeft = 30;
+ scoreEl.textContent = score;
+ timeEl.textContent = timeLeft;
+ running = true;
+ startBtn.disabled = true;
+ startBtn.textContent = 'Bermain...';
+ moveTarget();
+
+ timer = setInterval(() => {
+ timeLeft--;
+ timeEl.textContent = timeLeft;
+ if (timeLeft <= 0) stopGame();
+ }, 1000);
+  }
+
+  function stopGame() {
+ running = false;
+ clearInterval(timer);
+ target.style.display = 'none';
+ startBtn.disabled = false;
+ startBtn.textContent = 'Mulai';
+  }
+
+  target.addEventListener('click', () => {
+ if (!running) return;
+ score++;
+ scoreEl.textContent = score;
+ moveTarget();
+  });
+
+  startBtn.addEventListener('click', startGame);
+</script>
+</body>
+</html>
