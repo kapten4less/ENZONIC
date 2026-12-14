@@ -1,0 +1,35 @@
+# .enzonic/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  manual: true
+
+jobs:
+  test:
+    runner: small
+    image: node:22-bookworm-slim
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        health-cmd: pg_isready -U postgres
+    env:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
+    cache:
+      key: npm-${{ hashFiles('package-lock.json') }}
+      paths: [~/.npm]
+      restore-keys: [npm-]
+    steps:
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test
+    artifacts:
+      - name: coverage
+        paths: [coverage/]
+        retention: 7d
+        when: always
